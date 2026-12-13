@@ -1,0 +1,92 @@
+.game-intro {
+  grid-template-columns: minmax(0, 1fr) minmax(145px, 19%) minmax(278px, 34%);
+  gap: 24px;
+}
+.game-intro .hero-cover { width: 100%; }
+.trailer-link {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  border: 6px solid var(--white);
+  border-radius: 14px;
+  box-shadow: 0 5px 20px #153e321f;
+  background: #12392f;
+  color: #fff;
+  text-decoration: none;
+  isolation: isolate;
+}
+.trailer-link img { display: block; width: 100%; height: auto; }
+.trailer-label {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: flex-end;
+  gap: 11px;
+  padding: 16px;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 38px;
+  background: linear-gradient(transparent 45%, rgba(4, 29, 26, .94));
+}
+.trailer-label svg { color: var(--amber); flex: none; }
+.trailer-link:hover svg, .trailer-link:focus-visible svg { color: white; }
+.trailer-label small {
+  margin: 5px 0 5px auto;
+  padding: 0 8px;
+  background: #001c19b8;
+  border-radius: 5px;
+  font-size: 16px;
+  line-height: 28px;
+  font-variant-numeric: tabular-nums;
+}
+#trailer-dialog {
+  position: fixed;
+  width: min(960px, 96vw, calc((100vh - 108px) * 4 / 3));
+  width: min(960px, 96vw, calc((100dvh - 108px) * 4 / 3));
+  max-width: none;
+  max-height: 96vh;
+  border: 0;
+  border-radius: 14px;
+  padding: 0;
+  background: var(--ink);
+  color: #fff;
+  box-shadow: 0 16px 48px #0006;
+}
+#trailer-dialog:not([open]) { display: none; }
+#trailer-dialog::backdrop { background: rgba(4, 21, 19, .82); }
+#trailer-dialog video { display: block; width: 100%; height: auto; background: black; }
+.trailer-bar { display: flex; align-items: center; justify-content: space-between; padding: 6px 8px 6px 18px; }
+.trailer-bar h2 { margin: 0; font-size: clamp(16px, 3vw, 21px); }
+.trailer-bar button {
+  border: none;
+  border-radius: 50%;
+  background: #ffffff1c;
+  width: 44px;
+  height: 44px;
+  color: white;
+}
+.trailer-bar button:hover { background: #ffffff38; }
+.trailer-bar button:focus-visible { outline-offset: 1px; }
+.trailer-fallback { color: var(--amber); padding: 8px 16px; }
+@media (max-width: 1020px) {
+  .game-intro { gap: 16px; }
+  .game-intro h1 { font-size: 35px; }
+  .game-intro p { font-size: 18px; }
+  .trailer-label { padding: 12px; font-size: 18px; gap: 8px; }
+}
+@media (max-width: 890px) {
+  .game-intro { grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); }
+  .game-intro > div:first-child { grid-column: 1 / -1; }
+  .game-intro .hero-cover { max-width: 100%; }
+}
+@media (max-width: 530px) {
+  .game-intro { grid-template-columns: minmax(0, 1fr); }
+  .game-intro h1 { font-size: 33px; }
+  .game-intro .hero-cover { max-width: 160px; }
+  .game-intro .trailer-link { width: 100%; }
+}
+.game-intro{grid-template-columns:minmax(0,1fr) minmax(220px,27%) minmax(260px,31%)}
+.game-intro .hero-cover{max-width:100%}
+@media(max-width:950px){.game-intro{grid-template-columns:1fr 1fr}.game-intro>div:first-child{grid-column:1/-1}}
+@media(max-width:590px){.game-intro{grid-template-columns:1fr}.game-intro .hero-cover{max-width:100%}}
+#trailer-dialog .trailer-bar button{min-width:0;padding:0;color:#fff;cursor:pointer}
